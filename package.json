@@ -27,7 +27,8 @@
   "scripts": {
     "build": "bun build src/find-files.tsx --outfile find-files.js --target node --format cjs --external react --external @vicinae/api --production",
     "test": "node --experimental-strip-types --test src/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "install:local": "bun run build && bun scripts/install.ts"
   },
   "dependencies": {
     "@vicinae/api": "0.19.9"
