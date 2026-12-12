@@ -1,0 +1,51 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+  "name": "find-files",
+  "title": "Find Files",
+  "description": "Search paths with plocate and find new files on demand with fd",
+  "categories": [
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "author": "testycool",
+  "icon": "icon.svg",
+  "private": true,
+  "commands": [
+    {
+      "name": "find-files",
+      "title": "Find Files",
+      "description": "Search files and folders by path",
+      "icon": "icon.svg",
+      "mode": "view",
+      "keywords": [
+        "files",
+        "plocate",
+        "fd"
+      ]
+    }
+  ],
+  "scripts": {
+    "build": "bun build src/find-files.tsx --outfile find-files.js --target node --format cjs --external react --external @vicinae/api --production",
+    "test": "node --experimental-strip-types --test src/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vicinae/api": "0.19.9"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.0",
+    "@types/react": "19.1.17",
+    "react": "19.1.1",
+    "typescript": "^5.9.2"
+  },
+  "preferences": [
+    {
+      "name": "folders",
+      "title": "Search folders",
+      "description": "Comma-separated folder names in your home directory. Only existing local folders appear in the menu.",
+      "type": "textfield",
+      "required": false,
+      "default": "Work, Projects, Documents, Downloads, .claude, .agents, .codex"
+    }
+  ]
+}
